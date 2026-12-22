@@ -81,7 +81,7 @@ export function ApprovalPanel(props: Props) {
       )
       .subscribe();
     return () => {
-      client.removeChannel(channel);
+      void client.removeChannel(channel);
     };
   }, [initial.id, router]);
 
