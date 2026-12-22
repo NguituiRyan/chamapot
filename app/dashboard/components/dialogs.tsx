@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import type { SavedReport } from '../reports-store';
 import { Button, Dialog } from './ui/ui';
 
@@ -59,6 +60,11 @@ export function CreateReportDialog({
   onCreate: (name: string) => void;
 }) {
   const formId = 'create-report';
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  // Focus the name field when the dialog opens; the input only mounts once the dialog is open.
+  useEffect(() => {
+    if (open) nameInputRef.current?.focus();
+  }, [open]);
   return (
     <Dialog
       open={open}
@@ -90,7 +96,7 @@ export function CreateReportDialog({
         <input
           id="report-name"
           name="name"
-          autoFocus
+          ref={nameInputRef}
           defaultValue="Untitled dashboard"
           onFocus={(e) => e.currentTarget.select()}
           className="mt-1 h-11 w-full rounded-[10px] border border-[var(--cp-line)] px-3 text-[15px] text-[var(--cp-ink)] outline-none focus:border-[var(--cp-pot)] focus:ring-2 focus:ring-[var(--cp-pot-soft)]"
