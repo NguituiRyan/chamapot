@@ -78,12 +78,18 @@ export function baseFormatFields(s: AgShapeBuilder) {
   };
 }
 
+/** Default cross-filter support for widgets that do not declare any; frozen so it is never mutated. */
+const DEFAULT_CROSS_FILTER: Readonly<{ highlight: boolean; trigger: boolean }> = Object.freeze({
+  highlight: false,
+  trigger: false,
+});
+
 /** The standard Setup / Format tabs, plus extra Format-tab controls. */
 export function formWithExtras<P extends AgWidgetFormParams>(
   params: P,
   dataMappingItems: { key: string; label: string }[],
   extras: Record<string, unknown>[] = [],
-  crossFilter = { highlight: false, trigger: false },
+  crossFilter: Readonly<{ highlight: boolean; trigger: boolean }> = DEFAULT_CROSS_FILTER,
 ): ReturnType<P['createDefaults']> {
   const form = params.createDefaults({
     dataMappingItems: dataMappingItems as never,
