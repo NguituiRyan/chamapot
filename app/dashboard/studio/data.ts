@@ -373,7 +373,7 @@ export function buildStudioData(snapshot: ChamaSnapshot, rows: StudioRows = buil
   const dates = [...snapshot.contributions.map((c) => c.paid_at), ...snapshot.events.map((e) => e.created_at)]
     .filter((d): d is string => !!d)
     .map((d) => d.slice(0, 10))
-    .sort();
+    .sort((a, b) => a.localeCompare(b));
   const firstDay = snapshot.cycles[0]?.starts_on ?? dates[0] ?? new Date().toISOString().slice(0, 10);
   const lastDay = snapshot.cycles.at(-1)?.payout_on ?? dates.at(-1) ?? firstDay;
 
