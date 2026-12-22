@@ -30,7 +30,7 @@ export function normalizeRuleKey(key: string): string {
       .trim()
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '_')
-      .replace(/^_+|_+$/g, '')
+      .replace(/^_|_$/g, '')
       .replace(/^(\d)/, 'r_$1')
       .slice(0, 48) || 'rule'
   );
