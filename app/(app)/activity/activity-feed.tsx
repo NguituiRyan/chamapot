@@ -174,7 +174,7 @@ export function ActivityFeed({
     return () => {
       disposed = true;
       pending.forEach((t) => window.clearTimeout(t));
-      client.removeChannel(channel);
+      void client.removeChannel(channel);
     };
   }, [groupId]);
 
